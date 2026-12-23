@@ -51,7 +51,7 @@ jobs:
   build:
     name: Build, test, pack
     needs: version
-    uses: DragoAnt/.github/.github/workflows/dotnet-build.yml@c9f20c11ebd297193a910d965d33bdf37c0d6c42 # main
+    uses: DragoAnt/.github/.github/workflows/dotnet-build.yml@8814fcf99535ad7ae0aaf55bcb31f2d6e315964f # main
     with:
       version: ${{ needs.version.outputs.version }}
       pack: true
