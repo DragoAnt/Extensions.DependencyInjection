@@ -1,5 +1,0 @@
-<Project>
-
-  <Import Condition="'$(IsPackable)'=='True'" Project="$(MSBuildThisFileDirectory)package.targets" />
-
-</Project>

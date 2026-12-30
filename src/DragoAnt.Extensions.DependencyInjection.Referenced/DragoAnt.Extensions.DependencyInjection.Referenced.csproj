@@ -1,7 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <NoWarn>$(NoWarn);NU5128;</NoWarn>
-    <IsPackable>true</IsPackable>
     <Description>Extension for IServiceCollection to generate referenced dependencies extensions from referenced assemblies and packages.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
