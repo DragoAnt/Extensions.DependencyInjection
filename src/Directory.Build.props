@@ -1,18 +1,13 @@
 <Project>
 
   <PropertyGroup>
+    <DA_Team>generators</DA_Team>
     <TargetFramework>netstandard2.0</TargetFramework>
     <TargetFramework Condition="$(MSBuildProjectName.EndsWith('.Tests'))">net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <NoWarn>$(NoWarn);CA1062;CA1711;</NoWarn>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>latest</LangVersion>
-    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <Copyright>Copyright (c) 2024 DragoAnt</Copyright>
     <Product>Dependency Extensions</Product>
-    <MSKit_TestsAssertions>FluentAssertions</MSKit_TestsAssertions>
+    <DASDK_TestsAssertions>FluentAssertions</DASDK_TestsAssertions>
   </PropertyGroup>
 
-  <Import Project="$(MSBuildThisFileDirectory).toolkit/msbuild/init.props" />
+  <Import Project="Sdk.props" Sdk="DragoAnt.Build.Sdk.Own" />
 
 </Project>

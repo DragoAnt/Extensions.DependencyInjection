@@ -1,4 +1,5 @@
-﻿using Microsoft.CodeAnalysis.Diagnostics;
+﻿using System.Globalization;
+using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace DragoAnt.Extensions.DependencyInjection;
 
@@ -24,7 +25,7 @@ public static class OptionsProviderExtensions
         if (!optionsProvider.GlobalOptions.TryGetBuildProperty(BuildProperties.MethodSuffix_SkippedNamePartsCount,
                 out var countOfPartsVal) ||
             countOfPartsVal is null ||
-            !int.TryParse(countOfPartsVal, out var skippedParts))
+            !int.TryParse(countOfPartsVal, NumberStyles.Integer, CultureInfo.InvariantCulture, out var skippedParts))
         {
             skippedParts = 0;
         }

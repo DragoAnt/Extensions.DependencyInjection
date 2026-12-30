@@ -1,7 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <NoWarn>$(NoWarn);NU5128;</NoWarn>
-    <IsPackable>true</IsPackable>
     <Description>Extension for IServiceCollection, based on source generation, to generate dependencies and factories from attributes.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>

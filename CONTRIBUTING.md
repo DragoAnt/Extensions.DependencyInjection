@@ -14,15 +14,11 @@ dotnet test --solution src/DragoAnt.Extensions.DependencyInjection.slnx -c Relea
 
 Tests use xUnit v3 on Microsoft.Testing.Platform v2, with FluentAssertions 7 and Verify snapshots. When a snapshot changes on purpose, review the `*.received.*` file and replace the matching `*.verified.*` file with it.
 
-## Build kit
+## Shared build settings
 
-The shared MSBuild settings come from [DragoAnt.MSBuildKit](https://github.com/DragoAnt/MSBuildKit), committed under `src/.toolkit/`; don't edit it by hand. Move to another kit release with its update script and commit the result:
+The shared MSBuild settings come from [DragoAnt.Build.Sdk.Own](https://github.com/DragoAnt/Build.Sdk.Own), an MSBuild SDK from nuget.org. `global.json` pins its version; change that line to move to another release.
 
-```sh
-sh src/.toolkit/update.sh --root src --version 0.2.0      # or: pwsh src/.toolkit/update.ps1 -Root src -Version 0.2.0
-```
-
-Repository settings live in `src/Directory.Build.props` (target frameworks, copyright), `src/Directory.Version.props` (the next release's `VersionPrefix`) and `src/Directory.Packages.props` (package versions the kit does not provide).
+Repository settings live in `src/Directory.Build.props` (target frameworks, team), `src/Directory.Version.props` (the next release's `VersionPrefix`) and `src/Directory.Packages.props` (package versions the SDK does not provide).
 
 ## Pull requests
 
