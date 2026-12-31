@@ -1,4 +1,6 @@
-﻿namespace DragoAnt.Extensions.DependencyInjection;
+﻿using System.Globalization;
+
+namespace DragoAnt.Extensions.DependencyInjection;
 
 internal readonly struct MethodParameterModel(IParameterSymbol parameter, bool forceExplicitParameter)
 {
@@ -32,6 +34,7 @@ internal readonly struct MethodParameterModel(IParameterSymbol parameter, bool f
                              """",
                 bool v => v.ToString().ToLowerInvariant(),
                 null => "default",
+                IFormattable v => v.ToString(null, CultureInfo.InvariantCulture),
                 { } v => v.ToString(),
             };
             return $"{TypeName} {Name} = {explicitDefaultValue}";
