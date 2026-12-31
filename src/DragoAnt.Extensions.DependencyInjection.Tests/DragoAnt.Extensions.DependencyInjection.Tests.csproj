@@ -13,6 +13,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DragoAnt.Extensions.DependencyInjection\DragoAnt.Extensions.DependencyInjection.csproj" />
+    <!-- Alias: both generators compile the same shared files. -->
+    <ProjectReference Include="..\DragoAnt.Extensions.DependencyInjection.Referenced\DragoAnt.Extensions.DependencyInjection.Referenced.csproj" Aliases="referenced" />
   </ItemGroup>
 
   <ItemGroup>

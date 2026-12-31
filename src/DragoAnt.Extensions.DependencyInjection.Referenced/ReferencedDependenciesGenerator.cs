@@ -46,7 +46,7 @@ public class ReferencedDependenciesGenerator : IIncrementalGenerator
             .Select(attr => attr.ConstructorArguments.FirstOrDefault().Value as string)
             .Where(symbol => symbol != null)
             .OfType<string>()
-            .OrderBy(v => v)
+            .OrderBy(v => v, StringComparer.Ordinal)
             .ToArray();
         return referencedFullMethodNames;
     }

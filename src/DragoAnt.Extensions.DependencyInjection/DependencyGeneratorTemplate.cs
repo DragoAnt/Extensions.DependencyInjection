@@ -106,7 +106,7 @@ namespace DragoAnt.Extensions.DependencyInjection
 
         }
 
-        foreach (var dependency in Data.Dependencies.OrderBy(v => v.InstanceClassName))
+        foreach (var dependency in Data.Dependencies.OrderBy(v => v.InstanceClassName, StringComparer.Ordinal))
         {
 
             this.Write("\r\n");
@@ -287,7 +287,7 @@ namespace DragoAnt.Extensions.DependencyInjection
 
             this.Write("\r\n}\r\n");
 
-        foreach (var factory in Data.Factories.OrderBy(v => v.FactoryClassName))
+        foreach (var factory in Data.Factories.OrderBy(v => v.FactoryClassName, StringComparer.Ordinal))
         {
             var crefClassName = factory.InstanceClassDefinition.Replace("<", "{").Replace(">", "}");
             if (factory.GeneratingInterface is {} generatingInterface)

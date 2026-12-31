@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace DragoAnt.Extensions.DependencyInjection;
 
@@ -25,22 +26,45 @@ internal readonly struct MethodParameterModel(IParameterSymbol parameter, bool f
     {
         if (Parameter.HasExplicitDefaultValue && forInterface)
         {
-            var explicitDefaultValue = Parameter.ExplicitDefaultValue switch
-            {
-                string v => $""""
-                             """
-                             {v}
-                             """
-                             """",
-                bool v => v.ToString().ToLowerInvariant(),
-                null => "default",
-                IFormattable v => v.ToString(null, CultureInfo.InvariantCulture),
-                { } v => v.ToString(),
-            };
-            return $"{TypeName} {Name} = {explicitDefaultValue}";
+            return $"{TypeName} {Name} = {GetDefaultValueLiteral(Parameter)}";
         }
 
         return $"{TypeName} {Name}";
+    }
+
+    private static string GetDefaultValueLiteral(IParameterSymbol parameter)
+    {
+        var literal = parameter.ExplicitDefaultValue switch
+        {
+            null => "default",
+            string v => SymbolDisplay.FormatLiteral(v, quote: true),
+            char v => SymbolDisplay.FormatLiteral(v, quote: true),
+            bool v => v ? "true" : "false",
+            float.NaN => "float.NaN",
+            float.PositiveInfinity => "float.PositiveInfinity",
+            float.NegativeInfinity => "float.NegativeInfinity",
+            // "R" keeps all digits when the compiler runs on .NET Framework (Visual Studio)
+            float v => v.ToString("R", CultureInfo.InvariantCulture) + "F",
+            double.NaN => "double.NaN",
+            double.PositiveInfinity => "double.PositiveInfinity",
+            double.NegativeInfinity => "double.NegativeInfinity",
+            double v => v.ToString("R", CultureInfo.InvariantCulture),
+            decimal v => v.ToString(CultureInfo.InvariantCulture) + "M",
+            IFormattable v => v.ToString(null, CultureInfo.InvariantCulture),
+            { } v => v.ToString(),
+        };
+
+        // The default value of an enum parameter is a number of its underlying type
+        var type = parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable
+            ? nullable.TypeArguments[0]
+            : parameter.Type;
+        if (type.TypeKind != TypeKind.Enum || parameter.ExplicitDefaultValue is null)
+        {
+            return literal;
+        }
+
+        var typeName = type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat);
+        return literal[0] == '-' ? $"({typeName})({literal})" : $"({typeName}){literal}";
     }
 
     public string ToCall(string providerFieldName, MethodModel? executingMethod)
@@ -76,7 +100,7 @@ internal readonly struct MethodParameterModel(IParameterSymbol parameter, bool f
                 ? false
                 : p.Type.IsImplicitParameter() && 
                   //NOTE: If we want resolve generating factory in constructor. For source generator it will be unknown type
-                  !p.Type.ToDisplayString().EndsWith("Factory");
+                  !p.Type.ToDisplayString().EndsWith("Factory", StringComparison.Ordinal);
         // ReSharper restore SimplifyConditionalTernaryExpression
     }
 }

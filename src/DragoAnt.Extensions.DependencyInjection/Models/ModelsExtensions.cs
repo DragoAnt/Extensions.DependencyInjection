@@ -142,7 +142,7 @@ internal static class ModelsExtensions
             .Where(ctor =>
                 ctor.MethodKind == MethodKind.Constructor &&
                 ctor.DeclaredAccessibility is Public or Internal &&
-                !ctor.GetAttributes().Any(attr => !AttributeNames.ResolveFactoryIgnoreCtor.IsMatchAttr(attr)))
+                !ctor.GetAttributes().Any(attr => AttributeNames.ResolveFactoryIgnoreCtor.IsMatchAttr(attr)))
             .Select(m => GetMethodModel(m, null, classSymbol, false)).ToImmutableArray();
 
         FactoryInterfaceModel? generatingInterface = null;
