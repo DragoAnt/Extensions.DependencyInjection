@@ -28,7 +28,7 @@ internal sealed class ResolveDependenciesData(
 
     public IEnumerable<string> GetUsings(params string[] includeNamespaces)
     {
-        var usingsSet = new SortedSet<string>(includeNamespaces);
+        var usingsSet = new SortedSet<string>(includeNamespaces, StringComparer.Ordinal);
 
         foreach (var factory in Factories)
         {

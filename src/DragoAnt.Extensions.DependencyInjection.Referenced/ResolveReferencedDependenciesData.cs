@@ -12,7 +12,7 @@ internal sealed class ResolveReferencedDependenciesData(
 
     public IEnumerable<string> GetUsings(params string[] includeNamespaces)
     {
-        var usingsSet = new SortedSet<string>(includeNamespaces);
+        var usingsSet = new SortedSet<string>(includeNamespaces, StringComparer.Ordinal);
         return usingsSet;
     }
 

@@ -62,7 +62,7 @@ public static partial class <#= Data.ExtensionsClassName #>
 <#
         }
 
-        foreach (var dependency in Data.Dependencies.OrderBy(v => v.InstanceClassName))
+        foreach (var dependency in Data.Dependencies.OrderBy(v => v.InstanceClassName, StringComparer.Ordinal))
         {
 #>
 
@@ -143,7 +143,7 @@ public static partial class <#= Data.ExtensionsClassName #>
 
 }
 <#
-        foreach (var factory in Data.Factories.OrderBy(v => v.FactoryClassName))
+        foreach (var factory in Data.Factories.OrderBy(v => v.FactoryClassName, StringComparer.Ordinal))
         {
             var crefClassName = factory.InstanceClassDefinition.Replace("<", "{").Replace(">", "}");
             if (factory.GeneratingInterface is {} generatingInterface)
