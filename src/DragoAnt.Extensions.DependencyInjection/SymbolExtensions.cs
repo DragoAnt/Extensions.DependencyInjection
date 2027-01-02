@@ -46,32 +46,38 @@ public static class SymbolExtensions
 
     public static IEnumerable<string> GetConstraints(this ITypeParameterSymbol typeParameterSymbol, bool interfaceImplementation)
     {
-        if (typeParameterSymbol.HasReferenceTypeConstraint)
+        if (!interfaceImplementation && typeParameterSymbol.ReferenceTypeConstraintNullableAnnotation == NullableAnnotation.Annotated)
+        {
+            yield return "class?";
+        }
+        else if (typeParameterSymbol.HasReferenceTypeConstraint)
         {
             yield return "class";
         }
 
-        if (typeParameterSymbol.HasValueTypeConstraint)
+        if (!interfaceImplementation && typeParameterSymbol.HasUnmanagedTypeConstraint)
+        {
+            yield return "unmanaged";
+        }
+        else if (typeParameterSymbol.HasValueTypeConstraint)
         {
             yield return "struct";
         }
 
         if (!interfaceImplementation)
         {
+            if (typeParameterSymbol.HasNotNullConstraint)
+            {
+                yield return "notnull";
+            }
             foreach (var constraintType in typeParameterSymbol.ConstraintTypes)
             {
                 yield return constraintType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             }
-        }
-
-        if (!interfaceImplementation && typeParameterSymbol.HasNotNullConstraint)
-        {
-            yield return "not null";
-        }
-
-        if (!interfaceImplementation && typeParameterSymbol.HasConstructorConstraint)
-        {
-            yield return "new()";
+            if (typeParameterSymbol.HasConstructorConstraint)
+            {
+                yield return "new()";
+            }
         }
     }
 
